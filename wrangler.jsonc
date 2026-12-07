@@ -17,13 +17,14 @@
     "run_worker_first": true
   },
   // Uncomment once zvillemortgage.com is an active zone in this Cloudflare account
-  // (see README, "Moving the domain"), then run `npm run deploy` again.
+  // (the same account as the other sites; see README, "Moving the domain"),
+  // then run `npm run deploy` again.
   // "routes": [
   //   { "pattern": "www.zvillemortgage.com", "custom_domain": true },
   //   { "pattern": "zvillemortgage.com", "custom_domain": true }
   // ],
   "ratelimits": [
-    { "name": "LIMITER", "namespace_id": "4102", "simple": { "limit": 5, "period": 60 } }
+    { "name": "LIMITER", "namespace_id": "4103", "simple": { "limit": 5, "period": 60 } }
   ],
   "vars": {
     // Inbox that receives contact form messages (comma-separate several).

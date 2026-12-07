@@ -33,23 +33,13 @@ npm install
 npm run preview      # builds, then serves the Worker at http://localhost:8787
 ```
 
-## Cloudflare (its own account)
+## Cloudflare
 
-This site lives in its **own Cloudflare account**, separate from the account that
-hosts the other sites. Wrangler on this PC must be logged in to that account
-before deploying.
-
-1. Create the account at https://dash.cloudflare.com/sign-up (Free plan).
-2. Log wrangler out of the other account and into this one (in Windows PowerShell
-   use `npx.cmd` if `npx` is blocked by the script policy):
-   ```
-   npx wrangler logout
-   npx wrangler login
-   npx wrangler whoami      # should show only the new account
-   ```
-   To deploy one of the other sites later, log out and back in to that account.
-3. `npm run deploy`. The site is then live at
-   https://zvillemortgage.<subdomain>.workers.dev.
+The Worker `zvillemortgage` runs in the same Cloudflare account as the other
+sites (Forward Key Homes, ChargerIndy). Deploy with `npm run deploy` (in Windows
+PowerShell type `npm.cmd` / `npx.cmd` if the script policy blocks `npm` / `npx`).
+It is live at https://zvillemortgage.mirror-visions.workers.dev (kept on as a
+backup address after the domain moves).
 
 ## Email for the contact form (Resend, free tier)
 
@@ -64,7 +54,7 @@ before deploying.
 The domain is registered with GoDaddy (nameservers ns11/ns12.domaincontrol.com).
 It has no email (MX) records today, so nothing else depends on its DNS.
 
-1. In the new Cloudflare account, **Add a domain** → `zvillemortgage.com` (Free plan).
+1. In the Cloudflare dashboard, **Add a domain** → `zvillemortgage.com` (Free plan).
    Delete the imported `A` records for `zvillemortgage.com` and `www` that point to
    `185.158.133.1` (Lovable).
 2. At GoDaddy, change the nameservers to the two Cloudflare gives you. Wait until
