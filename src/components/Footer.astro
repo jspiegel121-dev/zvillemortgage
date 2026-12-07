@@ -1,0 +1,47 @@
+---
+import { site, footerLinks } from '../data/site';
+
+interface Props {
+  path: string;
+}
+const { path } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="bg-navy-deep text-hero-foreground">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <p class="mt-3 font-display text-xl font-extrabold">{site.officer}</p>
+      <p class="text-sm text-silver">Mortgage Advisor</p>
+      <p class="text-sm text-silver">NMLS # {site.officerNmls}</p>
+      <p class="mt-3 text-sm text-hero-foreground/75"><span class="font-semibold text-gold">From first home to retirement lending</span>. Helping Zionsville families with residential mortgage financing.</p>
+      <a href={site.applyUrl} target="_blank" rel="noreferrer" class="inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-gold text-gold-foreground font-semibold shadow hover:bg-gold/90 h-8 rounded-md px-3 text-xs mt-4">Apply Online</a>
+    </div>
+    <div class="text-sm">
+      <p class="eyebrow mb-3">Contact</p>
+      <a href={site.phoneHref} class="flex items-center gap-2 hover:text-gold"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone h-4 w-4" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg> Office: {site.phone}</a>
+      <a href={`mailto:${site.email}`} class="mt-2 flex items-center gap-2 hover:text-gold"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail h-4 w-4" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg> {site.email}</a>
+      <p class="mt-3 text-hero-foreground/70">{site.hours}</p>
+    </div>
+    <div class="flex flex-col gap-2 text-sm">
+      <p class="eyebrow mb-1">Explore</p>
+      {footerLinks.map((l) => (
+        <a class={path === l.to ? 'hover:text-gold active' : 'hover:text-gold'} href={l.to} aria-current={path === l.to ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </div>
+    <div class="text-sm">
+      <p class="eyebrow mb-3">Office</p>
+      <img src="/assets/cfm-logo.webp" alt="Cornerstone First Mortgage" width="800" height="195" loading="lazy" class="mb-3 h-auto w-48 rounded bg-hero-foreground p-2" />
+      <p>{site.company}</p>
+      <p>{site.street}</p>
+      <p>Zionsville, Indiana {site.zip}</p>
+    </div>
+  </div>
+  <div class="border-t border-hero-foreground/15">
+    <div class="mx-auto max-w-7xl space-y-3 px-4 py-6 text-xs text-hero-foreground/65">
+      <p class="font-semibold text-hero-foreground/85">Equal Housing Opportunity</p>
+      <p>{site.officer}, NMLS # {site.officerNmls}. {site.company}, NMLS # 173855. Licensed in Indiana; able to assist borrowers in 49 states (all states except New York) through {site.company}. Verify licensing at <a href="https://www.nmlsconsumeraccess.org/" target="_blank" rel="noreferrer" class="underline hover:text-gold">www.nmlsconsumeraccess.org</a>.</p>
+      <p>Information and calculations are illustrative only and are not a commitment to lend, a rate quote, or an approval. All financing is subject to eligibility, underwriting, and approval. Program availability varies by property, state, and borrower qualifications. *Reverse mortgage borrowers must continue to pay property taxes, homeowners insurance and maintain the home.</p>
+      <p>© {year} {site.officer} · Zville Mortgage</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  path="/community"
+  title="Zionsville Community News & Events | Zville Mortgage"
+  description="Upcoming events, festivals and local news in Zionsville, Indiana — shared by your hometown mortgage team."
+  ogTitle="Zionsville News & Events"
+  ogDescription="What's happening around Zionsville this month."
+  preload="/assets/main-street.jpg"
+>
+<section class="relative overflow-hidden bg-primary"><img src="/assets/main-street.jpg" alt="" class="absolute inset-0 h-full w-full object-cover"/><div class="hero-shade absolute inset-0">
+  </div>
+  <div class="relative mx-auto max-w-7xl px-4 py-16 md:py-24">
+    <p class="eyebrow">Community</p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-extrabold text-hero-foreground md:text-5xl">What&#x27;s happening in Zionsville</h1>
+  </div>
+</section>
+<section class="mx-auto grid max-w-7xl gap-12 px-4 py-16 lg:grid-cols-5">
+  <div class="lg:col-span-3">
+    <div class="mb-10 max-w-2xl">
+      <p class="eyebrow">Upcoming events</p>
+      <h2 class="mt-2 text-3xl font-extrabold md:text-4xl">Mark your calendar</h2>
+    </div>
+    <p class="text-muted-foreground">No upcoming events yet — check back soon.</p>
+    <div class="space-y-4">
+    </div>
+  </div>
+  <div class="lg:col-span-2">
+    <div class="mb-10 max-w-2xl">
+      <p class="eyebrow">Local news</p>
+      <h2 class="mt-2 text-3xl font-extrabold md:text-4xl">Around town</h2>
+    </div>
+    <div class="space-y-4">
+      <article class="rounded-xl bg-secondary p-5">
+        <p class="text-xs text-muted-foreground">October 26, 2026</p>
+        <h3 class="mt-1 font-display font-bold">Welcome to Zville Mortgage</h3>
+        <p class="mt-1 text-sm text-muted-foreground">Sample post — our new home for local news, events and trusted Zionsville businesses.</p>
+      </article>
+      <article class="rounded-xl bg-secondary p-5">
+        <p class="text-xs text-muted-foreground">October 26, 2026</p>
+        <h3 class="mt-1 font-display font-bold">Big Four Trail extension update</h3>
+        <p class="mt-1 text-sm text-muted-foreground">Sample post — the latest on trail improvements connecting neighborhoods across town.</p>
+      </article>
+    </div>
+  </div>
+</section>
+</Base>

@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  path="/contact"
+  title="Contact & Apply | Zville Mortgage, Zionsville IN"
+  description="Start your application or talk with Zionsville's hometown mortgage team. Visit us in the Village."
+  ogTitle="Contact Zville Mortgage"
+  ogDescription="Apply or ask a question — we're right here in Zionsville."
+>
+<section class="relative overflow-hidden bg-primary">
+  <div class="hero-shade absolute inset-0">
+  </div>
+  <div class="relative mx-auto max-w-7xl px-4 py-16 md:py-24">
+    <p class="eyebrow">Let&#x27;s talk</p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-extrabold text-hero-foreground md:text-5xl">Start your application or ask a question</h1>
+  </div>
+</section>
+<section class="mx-auto grid max-w-7xl gap-10 px-4 py-16 lg:grid-cols-2">
+  <form class="space-y-4 rounded-xl border bg-card p-6 shadow-card" data-contact-form><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0" />
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div><label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70" for="name">Name</label><input class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1" id="name" required="" name="name"/></div>
+      <div><label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70" for="phone">Phone</label><input type="tel" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1" id="phone" name="phone"/></div>
+    </div>
+    <div><label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70" for="email">Email</label><input type="email" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1" id="email" required="" name="email"/></div>
+    <div><label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70" for="interest">I&#x27;m interested in</label><select id="interest" name="interest" class="mt-1 h-9 w-full rounded-md border border-input bg-background px-3 text-sm">
+        <option>Buying a home</option>
+        <option>Cornerstone Flexline</option>
+        <option>Refinance</option>
+        <option>Relocating to Zionsville</option>
+        <option>Become a partner</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div><label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70" for="message">Message</label><textarea class="flex min-h-[60px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1" id="message" name="message" rows="4"></textarea></div><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-gold text-gold-foreground font-semibold shadow hover:bg-gold/90 h-12 rounded-md px-7 text-base w-full" type="submit">Send</button></form>
+  <div>
+    <p class="font-display text-xl font-bold text-primary">Visit us in Zionsville</p>
+    <p class="mt-2">410 W Oak St, Suite 8B, Zionsville, IN 46077</p>
+    <p class="mt-1"><a href="tel:+13175133306" class="font-semibold text-primary">(317) 513-3306</a> · <a href="mailto:jspiegel@cfmtg.com" class="text-primary">jspiegel@cfmtg.com</a></p>
+    <p class="mt-1 text-sm text-muted-foreground">Mon–Fri 7am–7pm · Sat 8am–5pm</p>
+    <iframe title="Office map" class="mt-6 h-80 w-full rounded-xl border" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=410%20W%20Oak%20St%2C%20Suite%208B%2C%20Zionsville%2C%20IN%2046077&amp;z=15&amp;output=embed">
+    </iframe>
+  </div>
+</section>
+</Base>

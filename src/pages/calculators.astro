@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  path="/calculators"
+  title="Mortgage Calculators | Zville Mortgage, Zionsville IN"
+  description="Estimate your payment, how much home you can afford in Zionsville, and refinance savings."
+  ogTitle="Mortgage Calculators — Zville Mortgage"
+  ogDescription="Payment, affordability and refinance calculators."
+>
+<section class="relative overflow-hidden bg-primary">
+  <div class="hero-shade absolute inset-0">
+  </div>
+  <div class="relative mx-auto max-w-7xl px-4 py-16 md:py-24">
+    <p class="eyebrow">Tools</p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-extrabold text-hero-foreground md:text-5xl">Mortgage calculators</h1>
+    <p class="mt-4 max-w-2xl text-lg text-hero-foreground/85">Quick estimates to start the conversation. We&#x27;ll give you exact numbers.</p>
+  </div>
+</section>
+<section class="mx-auto grid max-w-7xl gap-6 px-4 py-14 lg:grid-cols-3">
+  <div class="rounded-xl border bg-card p-6 shadow-card">
+    <p class="font-display text-lg font-bold text-primary">Find your monthly payment</p>
+    <div class="mt-4 grid grid-cols-2 gap-4">
+      <div><label class="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-xs">Home price ($)</label><input type="number" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1" step="1" value="450000"/></div>
+      <div><label class="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-xs">Down payment (%)</label><input type="number" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1" step="1" value="10"/></div>
+      <div><label class="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-xs">Interest rate (%)</label><input type="number" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1" step="0.125" value="6.5"/></div>
+      <div><label class="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-xs">Term (years)</label><input type="number" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1" step="1" value="30"/></div>
+    </div>
+    <div class="mt-5 rounded-lg bg-secondary p-4">
+      <p class="text-sm text-muted-foreground">Loan amount $405,000</p>
+      <p class="font-display text-3xl font-extrabold text-primary">$2,560<span class="text-base font-medium">/mo</span></p>
+      <p class="text-xs text-muted-foreground">Principal &amp; interest only. Illustrative estimate; excludes taxes, insurance, HOA and PMI.</p>
+    </div>
+  </div>
+  <div class="rounded-xl border bg-card p-6 shadow-card">
+    <p class="font-display text-lg font-bold text-primary">How much home can I afford?</p>
+    <div class="mt-4 grid grid-cols-2 gap-4">
+      <div><label class="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-xs">Monthly P&amp;I budget ($)</label><input type="number" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1" step="1" value="3000"/></div>
+      <div><label class="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-xs">Down payment ($)</label><input type="number" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1" step="1" value="60000"/></div>
+      <div><label class="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-xs">Rate (%)</label><input type="number" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1" step="0.125" value="6.5"/></div>
+    </div>
+    <div class="mt-5 rounded-lg bg-secondary p-4">
+      <p class="text-sm text-muted-foreground">Estimated price range</p>
+      <p class="font-display text-3xl font-extrabold text-primary">$534,632</p>
+    </div>
+  </div>
+  <div class="rounded-xl border bg-card p-6 shadow-card">
+    <p class="font-display text-lg font-bold text-primary">Refinance savings</p>
+    <div class="mt-4 grid grid-cols-2 gap-4">
+      <div><label class="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-xs">Loan balance ($)</label><input type="number" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1" step="1" value="320000"/></div>
+      <div><label class="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-xs">Current rate (%)</label><input type="number" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1" step="0.125" value="7.5"/></div>
+      <div><label class="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-xs">New rate (%)</label><input type="number" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm mt-1" step="0.125" value="6.25"/></div>
+    </div>
+    <div class="mt-5 rounded-lg bg-secondary p-4">
+      <p class="text-sm text-muted-foreground">Estimated monthly savings</p>
+      <p class="font-display text-3xl font-extrabold text-primary">$267<span class="text-base">/mo</span></p>
+      <p class="text-xs text-muted-foreground">30-year term, principal &amp; interest only.</p>
+    </div>
+  </div>
+</section>
+</Base>

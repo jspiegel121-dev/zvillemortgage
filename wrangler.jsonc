@@ -1,0 +1,35 @@
+// Cloudflare Workers deployment for www.zvillemortgage.com.
+// Build and deploy with: npm run deploy
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "zvillemortgage",
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-12-06",
+  // Keeps zvillemortgage.<account>.workers.dev working (test address before the domain moves).
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Run the script first so zvillemortgage.com redirects to www even for files that exist.
+    "run_worker_first": true
+  },
+  // Uncomment once zvillemortgage.com is an active zone in this Cloudflare account
+  // (see README, "Moving the domain"), then run `npm run deploy` again.
+  // "routes": [
+  //   { "pattern": "www.zvillemortgage.com", "custom_domain": true },
+  //   { "pattern": "zvillemortgage.com", "custom_domain": true }
+  // ],
+  "ratelimits": [
+    { "name": "LIMITER", "namespace_id": "4102", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "vars": {
+    // Inbox that receives contact form messages (comma-separate several).
+    "CONTACT_TO": "jspiegel@cfmtg.com",
+    // Sender on a domain verified in Resend.
+    "CONTACT_FROM": "Zville Mortgage <hello@zvillemortgage.com>"
+  },
+  "observability": { "enabled": true }
+}

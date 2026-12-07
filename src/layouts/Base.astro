@@ -1,0 +1,61 @@
+---
+// Page shell. Markup, classes and the stylesheet are carried over from the
+// original Lovable build so the site looks the same.
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { jsonLd } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  ogTitle: string;
+  ogDescription: string;
+  path: string;
+  /** Large image to preload (the hero picture of the page), if any. */
+  preload?: string;
+}
+const { title, description, ogTitle, ogDescription, path, preload } = Astro.props;
+const root = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site);
+const ogImage = new URL('og.png', root).href;
+const canonical = new URL(path === '/' ? '' : path.slice(1), root).href;
+// The GitHub Pages copy is built with NOINDEX=true so Google only lists zvillemortgage.com.
+const hideFromSearch = process.env.NOINDEX === 'true';
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" as="image" href="/assets/cfm-logo.webp" />
+    {preload && <link rel="preload" as="image" href={preload} />}
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" />
+    <title>{title}</title>
+    {hideFromSearch && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content="Zville Mortgage" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <Header path={path} />
+    <main>
+      <slot />
+    </main>
+    <Footer path={path} />
+    <section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false" data-toaster></section>
+    <script is:inline src="/scripts/site.js" defer></script>
+  </body>
+</html>
