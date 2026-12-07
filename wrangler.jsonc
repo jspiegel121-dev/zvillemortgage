@@ -16,13 +16,12 @@
     // Run the script first so zvillemortgage.com redirects to www even for files that exist.
     "run_worker_first": true
   },
-  // Uncomment once zvillemortgage.com is an active zone in this Cloudflare account
-  // (the same account as the other sites; see README, "Moving the domain"),
-  // then run `npm run deploy` again.
-  // "routes": [
-  //   { "pattern": "www.zvillemortgage.com", "custom_domain": true },
-  //   { "pattern": "zvillemortgage.com", "custom_domain": true }
-  // ],
+  // zvillemortgage.com is a zone in this Cloudflare account; deploying attaches both
+  // names to this Worker (the Worker redirects the bare domain to www).
+  "routes": [
+    { "pattern": "www.zvillemortgage.com", "custom_domain": true },
+    { "pattern": "zvillemortgage.com", "custom_domain": true }
+  ],
   "ratelimits": [
     { "name": "LIMITER", "namespace_id": "4103", "simple": { "limit": 5, "period": 60 } }
   ],
